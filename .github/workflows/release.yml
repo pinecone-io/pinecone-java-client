@@ -24,9 +24,10 @@ concurrency:
 
 env:
   MAVEN_CENTRAL_DIR: https://repo1.maven.org/maven2/io/pinecone/pinecone-client
-  # The key that signs 6.3.0 and later; every signature must be by it. 2CFDEE6F36609094 signed 6.2.0 and
-  # earlier and is retired. Change this and RELEASING.md together if the key is rotated.
-  SIGNING_KEY_FINGERPRINT: 68D9DCB2AB93798113C29B8DA87EC316B9162471
+  # The key that signs the next release onward; every signature must be by it. 68D9DCB2AB93798113C29B8DA87EC316B9162471
+  # signed 6.3.0-6.3.1 and 2CFDEE6F36609094 signed 6.2.0 and earlier. Change this and RELEASING.md
+  # together if the key is rotated.
+  SIGNING_KEY_FINGERPRINT: 157B6A0BF222A4163754BA30F89F9EB4C66AFC3D
 
 jobs:
   # Every other job needs this one, so the repository guard here also keeps the internal mirror from

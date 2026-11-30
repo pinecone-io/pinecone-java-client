@@ -22,18 +22,22 @@ release is a new version.
 
 ## One-time setup (public repo)
 
-**Signing key.** 6.3.0 and later are signed with this key:
+**Signing key.** Releases after 6.3.1 are signed with this key:
 
 | | |
 |---|---|
-| Key ID | `A87EC316B9162471` (short form `B9162471`) |
-| Fingerprint | `68D9DCB2AB93798113C29B8DA87EC316B9162471` |
+| Key ID | `F89F9EB4C66AFC3D` (short form `C66AFC3D`) |
+| Fingerprint | `157B6A0BF222A4163754BA30F89F9EB4C66AFC3D` |
 | Type | RSA-4096, one sign-capable primary key, no subkeys |
 | User ID | `Pinecone.io Ops <ops@pinecone.io>` |
-| Created | 2026-10-27, with no expiry date |
+| Created | 2026-11-30, with no expiry date |
 
-6.2.0 and earlier were signed with `2CFDEE6F36609094`. That key expired on 2026-05-27 and is retired;
-don't sign with it again.
+Older keys:
+
+- 6.3.0 and 6.3.1 were signed with `68D9DCB2AB93798113C29B8DA87EC316B9162471` (`A87EC316B9162471`),
+  created 2026-10-27. It is superseded; don't sign with it again.
+- 6.2.0 and earlier were signed with `2CFDEE6F36609094`. That key expired on 2026-05-27 and is retired;
+  don't sign with it again.
 
 `ORG_GRADLE_PROJECT_SIGNINGKEY` and `ORG_GRADLE_PROJECT_SIGNINGPASSWORD` hold the new key's private half
 and its passphrase. The workflow refuses to upload unless every signature was made by the fingerprint
@@ -45,7 +49,7 @@ both release.yml and this section.
 again:
 
 ```sh
-FPR=68D9DCB2AB93798113C29B8DA87EC316B9162471
+FPR=157B6A0BF222A4163754BA30F89F9EB4C66AFC3D
 gpg --keyserver keyserver.ubuntu.com --send-keys $FPR
 gpg --export $FPR | curl -T - https://keys.openpgp.org
 gpg --keyserver hkp://pgp.mit.edu --send-keys $FPR   # often times out; harmless if it does
