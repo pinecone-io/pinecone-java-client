@@ -1778,7 +1778,7 @@ public class Index implements IndexInterface<UpsertResponse,
      */
     public void upsertRecords(String namespace, List<Map<String, String>> upsertRecords) throws ApiException {
         SurrogateCheck.requireWellFormed("upsert records", "Namespace", namespace);
-        List<UpsertRecord> records = new ArrayList<>();
+        List<UpsertRecord> records = new ArrayList<>(upsertRecords.size());
         for(Map<String, String> record: upsertRecords) {
             UpsertRecord upsertRecord = new UpsertRecord();
             for (Map.Entry<String, String> entry : record.entrySet()) {
