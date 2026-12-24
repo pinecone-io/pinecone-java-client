@@ -43,7 +43,7 @@ public class SparseIndicesConverter {
      * @throws PineconeValidationException if any index is negative or greater than 4294967295
      */
     public static List<Integer> convertUnsigned32IntToSigned32Int(List<Long> unsigned32IntValues) {
-        List<Integer> int32Values = new ArrayList<>();
+        List<Integer> int32Values = new ArrayList<>(unsigned32IntValues.size());
         for (Long value : unsigned32IntValues) {
             if (value < 0 || value > 0xFFFFFFFFL) {
                 throw new PineconeValidationException("Sparse indices are out of range for unsigned 32-bit integers.");
@@ -67,7 +67,7 @@ public class SparseIndicesConverter {
      * @return the unsigned indices, each from 0 to 4294967295, in the same order
      */
     public static List<Long> convertSigned32IntToUnsigned32Int(List<Integer> signed32IntValues) {
-        List<Long> uint32Values = new ArrayList<>();
+        List<Long> uint32Values = new ArrayList<>(signed32IntValues.size());
         for (Integer value : signed32IntValues) {
             if (value < 0) {
                 uint32Values.add((long) value + 4294967296L);
